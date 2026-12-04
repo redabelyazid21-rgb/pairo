@@ -142,7 +142,7 @@ try {
   [IO.File]::WriteAllText($ActiveTemp, $ActiveRecord + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
   Set-CurrentUserAcl $ActiveTemp $false
   Move-Item -LiteralPath $ActiveTemp -Destination $ActivePath
-  Set-CurrentUserAcl $ActivePath $false
+  # The moved active.json retains the verified protected DACL from active.json.tmp.
 
   $LauncherPath = Join-Path $BinRoot "pairo.cmd"
   @'
